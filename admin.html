@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador | Electro Smart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">⚡</span>
+        <span>ADMIN ELECTRO SMART</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Ver tienda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section id="loginPanel" class="login-panel">
+      <div class="login-card">
+        <span class="eyebrow">Acceso administrativo</span>
+        <h1>Ingresa al panel</h1>
+        <p>Contraseña demo: <strong>contraseña cifrada</strong></p>
+        <input id="adminPassword" type="password" placeholder="Contraseña" />
+        <button id="loginBtn" class="btn btn-primary full">Ingresar</button>
+        <p id="loginError" class="error-text hidden">Contraseña incorrecta.</p>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="container admin-panel hidden">
+      <div class="admin-title">
+        <div>
+          <span class="eyebrow">Panel de control</span>
+          <h1>Administrar productos</h1>
+          <p>Agrega, edita o elimina productos. Los cambios se guardan online en Firebase y se actualizan en la tienda automáticamente.</p>
+        </div>
+        <div class="admin-actions-top">
+          <button id="exportBtn" class="btn btn-outline">Exportar JSON</button>
+          <label class="btn btn-light import-label">
+            Importar JSON
+            <input id="importInput" type="file" accept=".json,application/json" />
+          </label>
+          <button id="logoutBtn" class="btn btn-light">Salir</button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <form id="productForm" class="admin-form">
+          <h2 id="formTitle">Nuevo producto</h2>
+          <input type="hidden" id="productId" />
+
+          <label>Nombre del producto
+            <input id="name" type="text" placeholder="Ej: Cargador rápido 48V" required />
+          </label>
+
+          <label>Categoría
+            <input id="category" type="text" placeholder="Ej: Cargadores, Cables, Iluminación" required />
+          </label>
+
+          <div class="form-row">
+            <label>Precio en Bs
+              <input id="price" type="number" min="0" step="0.01" placeholder="120" required />
+            </label>
+            <label>Precio anterior opcional
+              <input id="oldPrice" type="number" min="0" step="0.01" placeholder="150" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Stock
+              <input id="stock" type="number" min="0" step="1" placeholder="10" required />
+            </label>
+            <label>Estado
+              <select id="status">
+                <option value="Disponible">Disponible</option>
+                <option value="Pocas unidades">Pocas unidades</option>
+                <option value="Agotado">Agotado</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Descripción libre
+            <textarea id="description" rows="4" placeholder="Escribe aquí una descripción comercial del producto..." required></textarea>
+          </label>
+
+          <label>Detalles técnicos / características
+            <textarea id="details" rows="4" placeholder="Ej: Voltaje, potencia, medidas, compatibilidad..."></textarea>
+          </label>
+
+          <label>Imagen por URL
+            <input id="image" type="url" placeholder="https://..." />
+          </label>
+
+          <label>O subir imagen desde tu computadora
+            <input id="imageFile" type="file" accept="image/*" />
+          </label>
+
+          <div class="image-preview-box">
+            <img id="imagePreview" alt="Vista previa" />
+            <span id="imagePreviewText">Vista previa de imagen</span>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary">Guardar producto</button>
+            <button type="button" id="resetFormBtn" class="btn btn-light">Limpiar</button>
+          </div>
+        </form>
+
+        <div class="admin-list-wrap">
+          <div class="settings-card">
+            <h2>Configuración de tienda</h2>
+            <div class="form-row">
+              <label>Nombre de tienda
+                <input id="settingStoreName" type="text" placeholder="ELECTRO SMART" />
+              </label>
+              <label>WhatsApp
+                <input id="settingWhatsapp" type="text" placeholder="+59170000000" />
+              </label>
+            </div>
+            <button id="saveSettingsBtn" class="btn btn-primary">Guardar configuración</button>
+          </div>
+
+          <div class="admin-list-header">
+            <h2>Lista de productos</h2>
+            <input id="adminSearch" type="search" placeholder="Buscar en productos..." />
+          </div>
+          <div id="adminProductList" class="admin-product-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

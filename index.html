@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electro Smart | Tienda de electricidad y electrónica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">⚡</span>
+        <span id="storeName">ELECTRO SMART</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#productos">Productos</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#contacto">Contacto</a>
+        <a href="admin.html" class="admin-link">Admin</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn">Carrito <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Electricidad • Electrónica • Repuestos</span>
+          <h1>Compra productos eléctricos de forma rápida, clara y segura.</h1>
+          <p>Catálogo moderno con precios, descripción libre, fichas técnicas y pedido directo por WhatsApp.</p>
+          <div class="hero-actions">
+            <a href="#productos" class="btn btn-primary">Ver productos</a>
+            <a id="whatsappHero" href="#" class="btn btn-outline">Cotizar por WhatsApp</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>+100</strong><span>productos listos</span></div>
+            <div><strong>24/7</strong><span>catálogo visible</span></div>
+            <div><strong>Admin</strong><span>actualizable</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="glow"></div>
+          <div class="product-preview">
+            <span class="badge">Nuevo</span>
+            <div class="preview-icon">🔌</div>
+            <h3>Todo para electricidad y electrónica</h3>
+            <p>Cables, focos, cargadores, herramientas, componentes, seguridad y más.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="benefits">
+      <div class="container benefit-grid">
+        <div class="benefit-card">
+          <span>⚡</span>
+          <h3>Compra rápida</h3>
+          <p>El cliente agrega productos al carrito y envía el pedido por WhatsApp.</p>
+        </div>
+        <div class="benefit-card">
+          <span>🛠️</span>
+          <h3>Descripción libre</h3>
+          <p>Cada producto puede tener descripción, detalles técnicos, stock y categoría.</p>
+        </div>
+        <div class="benefit-card">
+          <span>📦</span>
+          <h3>Fácil actualización</h3>
+          <p>Desde el panel admin puedes crear, modificar o eliminar productos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="products-section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Catálogo</span>
+          <h2>Productos disponibles</h2>
+          <p>Busca por nombre, categoría o característica.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <input id="searchInput" type="search" placeholder="Buscar producto, cable, foco, cargador..." />
+          </div>
+          <select id="categoryFilter">
+            <option value="todos">Todas las categorías</option>
+          </select>
+          <select id="sortFilter">
+            <option value="destacado">Orden destacado</option>
+            <option value="precio-asc">Precio menor a mayor</option>
+            <option value="precio-desc">Precio mayor a menor</option>
+            <option value="nombre">Nombre A-Z</option>
+          </select>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <h3>No encontramos productos</h3>
+          <p>Prueba con otra palabra o revisa las categorías.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+      <div class="container contact-card">
+        <div>
+          <span class="eyebrow">Atención directa</span>
+          <h2>¿Necesitas cotizar al por mayor?</h2>
+          <p>Escríbenos por WhatsApp y te ayudamos con precios, disponibilidad y pedidos.</p>
+        </div>
+        <a id="whatsappContact" href="#" class="btn btn-primary">Escribir ahora</a>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button id="closeCartBtn" class="icon-btn">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">Bs 0</strong>
+      </div>
+      <button id="sendOrderBtn" class="btn btn-primary full">Enviar pedido por WhatsApp</button>
+      <button id="clearCartBtn" class="btn btn-light full">Vaciar carrito</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <div id="productModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="icon-btn modal-close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 id="footerStoreName">ELECTRO SMART</h3>
+        <p>Tienda especializada en productos eléctricos y electrónicos.</p>
+      </div>
+      <div>
+        <strong>Secciones</strong>
+        <a href="#productos">Productos</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="admin.html">Panel admin</a>
+      </div>
+      <div>
+        <strong>Contacto</strong>
+        <p id="footerWhatsapp">WhatsApp: +591 70000000</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
